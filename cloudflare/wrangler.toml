@@ -1,0 +1,10 @@
+# Worker de négociation Markdown devant GitHub Pages. Voir cloudflare/README.md.
+name = "palacerte-markdown"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Le Worker intercepte tout le domaine ; les requêtes qu'il ne transforme pas continuent vers GitHub Pages.
+routes = [
+  { pattern = "palacerte.com/*", zone_name = "palacerte.com" },
+  { pattern = "www.palacerte.com/*", zone_name = "palacerte.com" },
+]

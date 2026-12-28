@@ -246,6 +246,61 @@ function notFoundPage() {
 <p>This page does not exist. Try the <a href="${URL}">interactive résumé</a>, the <a href="${abs('cv.md')}">résumé in Markdown</a>, <a href="${abs('llms.txt')}">llms.txt</a> or the <a href="${abs('sitemap.xml')}">sitemap</a>.</p>`)
 }
 
+// ---- Versions Markdown des pages, servies aux agents qui demandent Accept: text/markdown ----
+// GitHub Pages ne sait pas négocier : c'est le Worker Cloudflare (cloudflare/worker.js) qui choisit
+// entre /chemin/ (HTML) et /chemin/index.md (Markdown). Sans ce Worker, ces fichiers restent simplement publics.
+const mdLinks = () => `Interactive résumé: ${URL} · About: ${abs('about/')} · Contact: ${abs('contact/')} · Privacy: ${abs('privacy/')}`
+
+export function aboutMd() {
+  return [
+    `# About ${NAME}`, '',
+    `${NAME} is ${current.title} at ${current.heading}, based in ${location}. ${profile.intro}`, '',
+    current.roles[0].text, '',
+    '## Career', '',
+    ...jobs.map((e) => `- **${e.heading}** (${e.date}): ${e.roles[0].title}. ${e.intro}`), '',
+    '## Education', '',
+    `${school.intro} ${school.roles.map((r) => `${r.title} (${r.date}): ${r.points.join(' ')}`).join(' ')}`, '',
+    ...(community.length ? ['## Community', '', community.map((r) => `${r.text ?? r.title} (${r.date})`).join(' '), ''] : []),
+    `Full résumé: ${abs('cv.md')}`, '', mdLinks(), '',
+  ].join('\n')
+}
+
+export function contactMd() {
+  const what = { email: 'Direct messages and introductions.', linkedin: 'Professional profile and work history.', github: 'Open source code, including the source of this site.' }
+  return [
+    '# Contact', '',
+    `${NAME} is ${current.title} at ${current.heading}, based in ${location}. Here is how to reach him.`, '',
+    ...CONTACT.map((c) => `- **${c.label}**: [${c.text}](${c.href}). ${what[c.key] ?? ''}`), '',
+    ...(community.length ? ['He also organizes the Montreal chapter of AI Tinkerers, a community for people building with AI.', ''] : []),
+    `Messages sent by email are only used to reply. Privacy: ${abs('privacy/')}`, '', mdLinks(), '',
+  ].join('\n')
+}
+
+export function privacyMd() {
+  return [
+    '# Privacy', '', 'Last updated: December 2026', '',
+    `This site is a static personal résumé for ${NAME}. It does not use cookies, analytics, advertising or tracking scripts, and it does not collect, store, share or sell personal information about its visitors.`, '',
+    '## What the site loads', '',
+    'Every file, including fonts and the 3D model, is served from this domain. The site makes no requests to third-party services while you browse it, and it keeps nothing in your browser\'s storage.', '',
+    '## Hosting', '',
+    'The site is hosted on GitHub Pages. Like any web host, GitHub may record technical information such as IP addresses for security and operations, as described in the GitHub General Privacy Statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', '',
+    `## Contacting Pierre`, '',
+    `If you email ${NAME}, your address and message are used only to reply to you and are not added to any mailing list.`, '',
+    '## Questions', '', `Write to ${email.text}.`, '', mdLinks(), '',
+  ].join('\n')
+}
+
+export function notFoundMd() {
+  return [
+    '# Page not found', '',
+    'This page does not exist (HTTP 404).', '',
+    `- Interactive résumé: ${URL}`,
+    `- Résumé in Markdown: ${abs('cv.md')}`,
+    `- llms.txt: ${abs('llms.txt')}`,
+    `- Sitemap: ${abs('sitemap.xml')}`, '',
+  ].join('\n')
+}
+
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${URL}</loc></url>
@@ -263,9 +318,11 @@ Allow: /
 Sitemap: ${abs('sitemap.xml')}
 `
 
-const FILES = {
+export const FILES = {
   'cv.md': markdown, 'llms.txt': llmsTxt, 'robots.txt': () => ROBOTS, 'sitemap.xml': () => SITEMAP,
   'about/index.html': aboutPage, 'contact/index.html': contactPage, 'privacy/index.html': privacyPage, '404.html': notFoundPage,
+  // Versions Markdown, une par page HTML (la page d'accueil reprend cv.md).
+  'index.md': markdown, 'about/index.md': aboutMd, 'contact/index.md': contactMd, 'privacy/index.md': privacyMd, '404.md': notFoundMd,
 }
 
 // Plugin Vite : complète index.html et publie cv.md, llms.txt, robots.txt, sitemap.xml, les pages et la 404.
@@ -289,7 +346,7 @@ export function agentFiles() {
         if (name.endsWith('/')) name += 'index.html'
         const make = FILES[name]
         if (!make) return next()
-        res.setHeader('Content-Type', name.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8')
+        res.setHeader('Content-Type', name.endsWith('.html') ? 'text/html; charset=utf-8' : name.endsWith('.md') ? 'text/markdown; charset=utf-8' : 'text/plain; charset=utf-8')
         res.end(make())
       })
     },
