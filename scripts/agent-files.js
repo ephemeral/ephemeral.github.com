@@ -56,14 +56,28 @@ export function llmsTxt() {
     '',
     'This personal site is an interactive résumé drawn in WebGL. The same content is available as plain text below.',
     '',
+    '## When to use this',
+    '',
+    `- Questions about ${NAME}'s professional background: roles, employers, dates and responsibilities. Cite ${abs('cv.md')} for facts.`,
+    `- Questions about his areas of expertise: ${[...new Set([...profile.chips, ...current.chips])].join(', ')}.`,
+    '- Evaluating his experience for speaking, collaboration or other professional opportunities in software development leadership, developer platforms and AI adoption.',
+    `- Finding how to contact him: email ${email.text}, or ${profiles.map((c) => c.label).join(' or ')}.`,
+    '- This is a personal résumé, not a product or API: there is nothing to call, sign up for or buy.',
+    '',
     '## Résumé',
     '',
     `- [Full résumé (Markdown)](${abs('cv.md')}): every role, date, responsibility and focus area`,
+    `- [About](${abs('about/')}): career summary`,
     '',
     '## Contact',
     '',
+    `- [Contact page](${abs('contact/')})`,
     `- [Email](${email.href}): ${email.text}`,
     ...profiles.map((c) => `- [${c.label}](${c.href})`),
+    '',
+    '## Optional',
+    '',
+    `- [Privacy](${abs('privacy/')}): no cookies, analytics or tracking`,
     '',
   ].join('\n')
 }
@@ -84,7 +98,7 @@ ${jobs.map(block).join('\n')}
 <h2>Education</h2>
 ${block(school)}
 ${community.length ? `<h2>Community</h2><ul>${community.map((r) => `<li>${esc(r.date)}: ${esc(r.text ?? r.title)}</li>`).join('')}</ul>` : ''}
-<p class="d"><a href="cv.md">Résumé in Markdown</a></p>
+<p class="d"><a href="cv.md">Résumé in Markdown</a> · <a href="about/">About</a> · <a href="contact/">Contact</a> · <a href="privacy/">Privacy</a></p>
 </main>`
 }
 
@@ -148,9 +162,96 @@ const STYLE = `<style>
 .no-webgl .cv-text a{color:#f2d21b}.no-webgl .cv-text ul.roles{list-style:none;padding:0}
 </style>`
 
+// ---- Pages statiques : à propos, contact, confidentialité, 404 ----
+// Des pages HTML simples, lisibles par tout le monde, que les agents consultent pour vérifier qu'un site est légitime.
+const PAGE_STYLE = `<style>
+:root{color-scheme:dark}body{margin:0;background:#0a0a0c;color:#e8e6df;font:17px/1.6 'Space Grotesk',system-ui,-apple-system,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1,h2{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.1}
+h1{font-size:44px;margin:0 0 16px}h2{font-size:26px;color:#f2d21b;margin:40px 0 8px}
+a{color:#f2d21b}nav{font-family:ui-monospace,Menlo,monospace;font-size:15px;margin-bottom:40px}nav a{margin-right:16px}
+.d{font-family:ui-monospace,Menlo,monospace;font-size:15px;color:#f2d21b}
+</style>`
+
+const NAV = `<nav><a href="${URL}">← Interactive résumé</a><a href="${abs('about/')}">About</a><a href="${abs('contact/')}">Contact</a><a href="${abs('privacy/')}">Privacy</a></nav>`
+
+function page(path, title, description, body) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} · ${esc(NAME)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${abs(path)}">
+<link rel="icon" href="${abs('favicon.svg')}" type="image/svg+xml">
+<meta property="og:title" content="${esc(title)} · ${esc(NAME)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${abs(path)}">
+<meta property="og:image" content="${abs('og.jpg')}">
+${PAGE_STYLE}
+</head>
+<body>
+<main>
+${NAV}
+${body}
+</main>
+</body>
+</html>
+`
+}
+
+function aboutPage() {
+  const career = jobs.map((e) => `<li><strong>${esc(e.heading)}</strong> <span class="d">${esc(e.date)}</span><br>${esc(e.roles[0].title)}. ${esc(e.intro)}</li>`).join('\n')
+  return page('about/', 'About', `About ${NAME}, ${current.title} at ${current.heading}.`, `<h1>About ${esc(NAME)}</h1>
+<p>${esc(NAME)} is ${esc(current.title)} at ${esc(current.heading)}, based in ${esc(location)}. ${esc(profile.intro)}</p>
+<p>${esc(current.roles[0].text)}</p>
+<h2>Career</h2>
+<ul>
+${career}
+</ul>
+<h2>Education</h2>
+<p>${esc(school.intro)} ${esc(school.roles.map((r) => `${r.title} (${r.date}): ${r.points.join(' ')}`).join(' '))}</p>
+${community.length ? `<h2>Community</h2>\n<p>${community.map((r) => `${esc(r.text ?? r.title)} (${esc(r.date)})`).join(' ')}</p>` : ''}
+<p>Full details: <a href="${abs('cv.md')}">résumé in Markdown</a> or the <a href="${URL}">interactive résumé</a>. To get in touch, see the <a href="${abs('contact/')}">contact page</a>.</p>`)
+}
+
+function contactPage() {
+  const what = { email: 'Direct messages and introductions.', linkedin: 'Professional profile and work history.', github: 'Open source code, including the source of this site.' }
+  return page('contact/', 'Contact', `How to reach ${NAME}: email, LinkedIn and GitHub.`, `<h1>Contact</h1>
+<p>${esc(NAME)} is ${esc(current.title)} at ${esc(current.heading)}, based in ${esc(location)}. Here is how to reach him.</p>
+<ul>
+${CONTACT.map((c) => `<li><strong>${esc(c.label)}</strong>: <a href="${esc(c.href)}">${esc(c.text)}</a><br>${esc(what[c.key] ?? '')}</li>`).join('\n')}
+</ul>
+${community.length ? `<p>He also organizes the Montreal chapter of AI Tinkerers, a community for people building with AI.</p>` : ''}
+<p>For his background before reaching out, see the <a href="${abs('about/')}">about page</a> or the <a href="${abs('cv.md')}">full résumé</a>. Messages sent by email are only used to reply; see the <a href="${abs('privacy/')}">privacy page</a>.</p>`)
+}
+
+function privacyPage() {
+  return page('privacy/', 'Privacy', `Privacy on ${URL.replace(/^https?:\/\/|\/$/g, '')}: no cookies, analytics or tracking.`, `<h1>Privacy</h1>
+<p class="d">Last updated: December 2026</p>
+<p>This site is a static personal résumé for ${esc(NAME)}. It does not use cookies, analytics, advertising or tracking scripts, and it does not collect, store, share or sell personal information about its visitors.</p>
+<h2>What the site loads</h2>
+<p>Every file, including fonts and the 3D model, is served from this domain. The site makes no requests to third-party services while you browse it, and it keeps nothing in your browser's storage.</p>
+<h2>Hosting</h2>
+<p>The site is hosted on GitHub Pages. Like any web host, GitHub may record technical information such as IP addresses for security and operations, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+<h2>Contacting Pierre</h2>
+<p>If you email ${esc(NAME)}, your address and message are used only to reply to you and are not added to any mailing list.</p>
+<h2>Questions</h2>
+<p>For any question about this page, write to <a href="${email.href}">${esc(email.text)}</a>.</p>`)
+}
+
+function notFoundPage() {
+  return page('404.html', 'Page not found', 'This page does not exist.', `<h1>Page not found</h1>
+<p>This page does not exist. Try the <a href="${URL}">interactive résumé</a>, the <a href="${abs('cv.md')}">résumé in Markdown</a>, <a href="${abs('llms.txt')}">llms.txt</a> or the <a href="${abs('sitemap.xml')}">sitemap</a>.</p>`)
+}
+
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${URL}</loc></url>
+  <url><loc>${abs('about/')}</loc></url>
+  <url><loc>${abs('contact/')}</loc></url>
+  <url><loc>${abs('privacy/')}</loc></url>
   <url><loc>${abs('cv.md')}</loc></url>
 </urlset>
 `
@@ -162,9 +263,12 @@ Allow: /
 Sitemap: ${abs('sitemap.xml')}
 `
 
-const FILES = { 'cv.md': markdown, 'llms.txt': llmsTxt, 'robots.txt': () => ROBOTS, 'sitemap.xml': () => SITEMAP }
+const FILES = {
+  'cv.md': markdown, 'llms.txt': llmsTxt, 'robots.txt': () => ROBOTS, 'sitemap.xml': () => SITEMAP,
+  'about/index.html': aboutPage, 'contact/index.html': contactPage, 'privacy/index.html': privacyPage, '404.html': notFoundPage,
+}
 
-// Plugin Vite : complète index.html et publie cv.md, llms.txt, robots.txt et sitemap.xml à côté du site.
+// Plugin Vite : complète index.html et publie cv.md, llms.txt, robots.txt, sitemap.xml, les pages et la 404.
 export function agentFiles() {
   return {
     name: 'agent-files',
@@ -181,9 +285,11 @@ export function agentFiles() {
     // En développement, les mêmes fichiers sont servis à la volée.
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const make = FILES[(req.url || '').split('?')[0].replace(/^\//, '')]
+        let name = (req.url || '').split('?')[0].replace(/^\//, '')
+        if (name.endsWith('/')) name += 'index.html'
+        const make = FILES[name]
         if (!make) return next()
-        res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+        res.setHeader('Content-Type', name.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8')
         res.end(make())
       })
     },
