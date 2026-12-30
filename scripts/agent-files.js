@@ -5,6 +5,8 @@ import { ROLES, CONTACT, SITE_URL, localize } from '../src/content.js'
 
 const LANG = 'en'
 const NAME = 'Pierre Lacerte'
+// Nom complet, utilisé sur LinkedIn et dans le courriel : aide les recherches sur cette variante.
+export const FULL_NAME = 'Pierre-Alexandre Lacerte'
 const URL = SITE_URL.replace(/\/$/, '') + '/'
 const abs = (path) => URL + path
 const email = CONTACT.find((c) => c.key === 'email')
@@ -24,7 +26,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 // ---- Markdown : /cv.md ----
 export function markdown() {
-  const out = [`# ${NAME}`, '', `${current.title} at ${current.heading}. ${location}.`, '', profile.intro, '']
+  const out = [`# ${NAME}`, '', `Full name: ${FULL_NAME}. ${current.title} at ${current.heading}. ${location}.`, '', profile.intro, '']
   if (profile.chips.length) out.push(`Interests: ${profile.chips.join(', ')}.`, '')
   out.push('## Contact', '', ...CONTACT.map((c) => `- ${c.label}: ${c.key === 'email' ? c.text : c.href}`), '')
   out.push('## Experience', '')
@@ -53,6 +55,8 @@ export function llmsTxt() {
     `# ${NAME}`,
     '',
     `> ${SUMMARY}`,
+    '',
+    `Full name: ${FULL_NAME}.`,
     '',
     'This personal site is an interactive résumé drawn in WebGL. The same content is available as plain text below.',
     '',
@@ -90,7 +94,7 @@ function html() {
   const links = CONTACT.map((c) => `<a href="${esc(c.href)}">${esc(c.label)}</a>`).join(' · ')
   return `<main id="cv-text" class="cv-text">
 <h1>${esc(NAME)}</h1>
-<p>${esc(current.title)} at ${esc(current.heading)}. ${esc(location)}.</p>
+<p>${esc(FULL_NAME)}. ${esc(current.title)} at ${esc(current.heading)}. ${esc(location)}.</p>
 <p>${esc(profile.intro)}</p>
 <p class="contact">${links}</p>
 <h2>Experience</h2>
@@ -108,6 +112,9 @@ function jsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: NAME,
+    alternateName: FULL_NAME,
+    givenName: 'Pierre-Alexandre',
+    familyName: 'Lacerte',
     url: URL,
     email: email.href,
     image: abs('og.jpg'),
@@ -204,7 +211,7 @@ ${body}
 function aboutPage() {
   const career = jobs.map((e) => `<li><strong>${esc(e.heading)}</strong> <span class="d">${esc(e.date)}</span><br>${esc(e.roles[0].title)}. ${esc(e.intro)}</li>`).join('\n')
   return page('about/', 'About', `About ${NAME}, ${current.title} at ${current.heading}.`, `<h1>About ${esc(NAME)}</h1>
-<p>${esc(NAME)} is ${esc(current.title)} at ${esc(current.heading)}, based in ${esc(location)}. ${esc(profile.intro)}</p>
+<p>${esc(NAME)} (full name ${esc(FULL_NAME)}) is ${esc(current.title)} at ${esc(current.heading)}, based in ${esc(location)}. ${esc(profile.intro)}</p>
 <p>${esc(current.roles[0].text)}</p>
 <h2>Career</h2>
 <ul>
@@ -254,7 +261,7 @@ const mdLinks = () => `Interactive résumé: ${URL} · About: ${abs('about/')} �
 export function aboutMd() {
   return [
     `# About ${NAME}`, '',
-    `${NAME} is ${current.title} at ${current.heading}, based in ${location}. ${profile.intro}`, '',
+    `${NAME} (full name ${FULL_NAME}) is ${current.title} at ${current.heading}, based in ${location}. ${profile.intro}`, '',
     current.roles[0].text, '',
     '## Career', '',
     ...jobs.map((e) => `- **${e.heading}** (${e.date}): ${e.roles[0].title}. ${e.intro}`), '',

@@ -1,7 +1,7 @@
 // Tests des fichiers générés pour les agents : npm test
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { FILES, markdown, llmsTxt, aboutMd, contactMd, privacyMd, notFoundMd } from '../scripts/agent-files.js'
+import { FILES, FULL_NAME, markdown, llmsTxt, aboutMd, contactMd, privacyMd, notFoundMd } from '../scripts/agent-files.js'
 
 test('chaque page HTML a sa version Markdown', () => {
   for (const name of Object.keys(FILES)) {
@@ -39,4 +39,9 @@ test('aucun titre de poste ne contient « engineer » (titre réservé au Québe
     const titles = make().split('\n').filter((l) => /^#{3,4} /.test(l) || /^- \*\*/.test(l))
     for (const t of titles) assert.ok(!/engineer\b/i.test(t.replace(/B\.Eng\. Computer Engineering/, '')), t)
   }
+})
+
+test('le nom complet Pierre-Alexandre Lacerte apparaît dans le CV, llms.txt et la page About', () => {
+  assert.equal(FULL_NAME, 'Pierre-Alexandre Lacerte')
+  for (const make of [markdown, llmsTxt, aboutMd, FILES['about/index.html']]) assert.match(make(), /Pierre-Alexandre Lacerte/, make.name)
 })
