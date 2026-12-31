@@ -9,6 +9,7 @@ export const CONTACT = [
   { key: 'email', label: 'Email', href: 'mailto:pierrealexandre.lacerte@gmail.com', text: 'pierrealexandre.lacerte@gmail.com' },
   { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/pierrealexandrelacerte/', text: 'linkedin.com/in/pierrealexandrelacerte' },
   { key: 'github', label: 'GitHub', href: 'https://github.com/ephemeral', text: 'github.com/ephemeral' },
+  { key: 'x', label: 'X', href: 'https://x.com/palacerte', text: 'x.com/palacerte' },
 ]
 
 export const ROLES = [

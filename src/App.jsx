@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { ACCENT, INK, PAPER, MAX } from './theme.js'
 import { ROLES, CONTACT, localize } from './content.js'
+import { LAB } from './lab.js'
 import { UI } from './i18n.js'
 import { layout, subLayout } from './layout.js'
 import { makeTexture, makeRoleTexture } from './textures.js'
@@ -11,11 +12,14 @@ import { Towers, BlenderTowers, useCity } from './City.jsx'
 import { VHS, FX } from './VHS.jsx'
 import { Project } from './Project.jsx'
 import { Sheet } from './Sheet.jsx'
+import { Lab } from './Lab.jsx'
 
 // Site en anglais pour l'instant. La version française est prête dans content.js et i18n.js, à revoir plus tard.
 const LANG = 'en'
 const t = UI[LANG]
 const roles = localize(ROLES, LANG)
+const lab = localize(LAB, LANG)
+const atLab = () => window.location.hash === '#lab'
 
 export function App() {
   const [level, setLevel] = useState(0)
@@ -25,6 +29,7 @@ export function App() {
   const [glitch, setGlitch] = useState(false)
   const [fxLevel, setFxLevel] = useState(1)   // VHS léger par défaut
   const [ink, setInk] = useState(1)   // 0 sans, 1 douce, 2 forte
+  const [labOpen, setLabOpen] = useState(atLab)   // l'adresse #lab ouvre directement le Lab
   const city = useCity()
   const shader = fxLevel > 0
   const burst = useRef(0)
@@ -34,6 +39,18 @@ export function App() {
   const reduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, [])
   const levelRef = useRef(0)
   levelRef.current = level
+
+  const labRef = useRef(labOpen)
+  labRef.current = labOpen
+  useEffect(() => {
+    const on = () => setLabOpen(atLab())
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [])
+  const closeLab = useCallback(() => {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    setLabOpen(false)
+  }, [])
 
   const api = useRef(null)        // zoomAt / panBy / flyTo, fournis par Rig
   const focus = useRef([1, 0])
@@ -91,7 +108,7 @@ export function App() {
     const el = stage.current
     const local = (cx, cy) => { const r = el.getBoundingClientRect(); return [cx - r.left, cy - r.top] }
     const wheel = (e) => {
-      if (e.target.closest && e.target.closest('.sheet')) return
+      if (e.target.closest && e.target.closest('.sheet, .lab')) return
       e.preventDefault()
       const unit = e.deltaMode === 1 ? 33 : 1
       const [x, y] = local(e.clientX, e.clientY)
@@ -99,7 +116,7 @@ export function App() {
     }
     let d0 = 0
     const dist = (e) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY)
-    const ts = (e) => { if (e.touches.length === 2) { d0 = dist(e); lastDrag.current = Date.now() } }
+    const ts = (e) => { if (!labRef.current && e.touches.length === 2) { d0 = dist(e); lastDrag.current = Date.now() } }
     const tm = (e) => {
       if (e.touches.length !== 2 || !d0) return
       e.preventDefault()
@@ -114,7 +131,7 @@ export function App() {
     const pointers = new Set()
     const pd = (e) => {
       pointers.add(e.pointerId)
-      if (pointers.size !== 1 || e.button > 0 || (e.target.closest && e.target.closest('.sheet, .hud'))) { drag = null; return }
+      if (pointers.size !== 1 || e.button > 0 || (e.target.closest && e.target.closest('.sheet, .hud, .lab'))) { drag = null; return }
       drag = { x: e.clientX, y: e.clientY, moved: false }
     }
     const pm = (e) => {
@@ -131,6 +148,7 @@ export function App() {
       drag = null; el.style.cursor = ''
     }
     const key = (e) => {
+      if (labRef.current) return
       if (e.key === '+' || e.key === '=' || e.key === 'ArrowUp') go(levelRef.current + 1)
       else if (e.key === '-' || e.key === 'ArrowDown' || e.key === 'Escape') go(levelRef.current - 1)
       else if (e.key === 'ArrowRight') step(1)
@@ -168,7 +186,7 @@ export function App() {
 
   return (
     <div ref={stage} className={'stage' + (shader ? ' shader' : '') + (level === 3 ? ' terrain' : '') + (glitch ? ' glitch' : '')}>
-      <Canvas camera={{ fov: 40, near: 0.1, far: 400, position: [0, 40, 3] }} dpr={[1, 1.5]}>
+      <Canvas frameloop={labOpen ? 'never' : 'always'} camera={{ fov: 40, near: 0.1, far: 400, position: [0, 40, 3] }} dpr={[1, 1.5]}>
         <color attach="background" args={[INK]} />
         <gridHelper args={[160, 160, '#2a2a30', '#17171c']} position={[0, -0.02, 0]} />
         <Rig api={api} smooth={smooth} insets={insets} positions={positions} allCards={allCards} focus={focus} portrait={portrait} reduced={reduced} onLevel={onLevel} onFocus={onFocus} />
@@ -211,6 +229,7 @@ export function App() {
           ))}
           <button type="button" className="arrow" aria-label={t.newer} title={t.newerTitle} onClick={() => step(-1)}>←</button>
           <button type="button" className="arrow" aria-label={t.older} title={t.olderTitle} onClick={() => step(1)}>→</button>
+          <button type="button" className="labbtn" aria-haspopup="dialog" onClick={() => { window.location.hash = 'lab' }}>{t.lab.toUpperCase()}</button>
         </nav>
       </header>
 
@@ -232,6 +251,7 @@ export function App() {
           <button type="button" onClick={() => go(level + 1)} disabled={level === MAX} aria-label={t.zoomIn}><span className="pre">ZOOM </span>+</button>
         </div>
       </footer>
+      {labOpen && <Lab t={t} projects={lab} reduced={reduced} onClose={closeLab} />}
       <div className="scan" aria-hidden="true"></div>
       <div className="track" aria-hidden="true"></div>
     </div>

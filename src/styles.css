@@ -67,3 +67,26 @@ nav .arrow{min-width:44px;padding:0 10px}
 .terrain .bottom,.terrain .top{right:min(44%,520px)}
 @media (max-aspect-ratio:1/1){.terrain .top{right:0}.terrain .bottom{right:0;background:var(--ink)}.node{flex-direction:column;gap:2px;max-width:112px;text-align:center}.node svg{width:26px;height:26px}.ntx{align-items:center}.nd{font-size:15px}.nt{font-size:14px}.fxname{min-width:0;font-size:17px;padding:2px 4px}.pre{display:none}.zoom button{min-width:44px}}
 @keyframes sweep{0%{top:-15%;opacity:.6}100%{top:105%;opacity:.6}}
+
+/* Lab : projets personnels, plein écran par-dessus la ville. */
+nav .labbtn{border-color:var(--accent);color:var(--accent)}
+.lab{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px 20px 48px;border:0;background:var(--ink);color:var(--paper);overflow-y:auto;touch-action:auto;overscroll-behavior:contain}
+.lab header,.lab article{max-width:1200px;margin:0 auto}
+.lab header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+.lab .play{font-family:var(--osd)}
+.lab h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(36px,6vw,64px);line-height:1;text-transform:uppercase;text-shadow:2px 0 var(--hot),-2px 0 var(--cold)}
+.lab header button{min-height:44px;padding:0 14px;background:var(--ink);border:1px solid var(--line);font-family:var(--osd);font-size:20px;white-space:nowrap}
+.lab article{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;padding-top:24px;border-top:2px dashed var(--line)}
+.lab article+article{margin-top:48px}
+.lab .media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.lab figure{margin:0}.lab figure:first-child,.lab figure:last-child:nth-child(even),.nosignal{grid-column:1/-1}
+.lab img,.lab video{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--paper);background:#000}
+.lab a:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.lab figcaption{margin-top:6px;font-family:var(--osd);font-size:19px;line-height:1.2;color:var(--mute)}
+.nosignal{margin:0;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);font-family:var(--osd);font-size:24px;text-align:center;background:repeating-linear-gradient(0deg,#17171c 0,#17171c 2px,var(--ink) 2px,var(--ink) 5px)}
+.nosignal span{padding:4px 12px;background:var(--ink);color:var(--accent)}
+.lab .about{display:flex;flex-direction:column;gap:12px}
+.lab h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1;text-transform:uppercase}
+.tagline{margin:0;font-size:19px;line-height:1.35;font-weight:500}
+.credit{margin:0;font-size:14px}.credit a{color:var(--mute)}
+@media (max-width:800px){.lab article{grid-template-columns:minmax(0,1fr)}}
