@@ -19,7 +19,7 @@ export const UI = {
     newerBtn: ['PLUS ', 'RÉCENT'], olderBtn: ['PLUS ', 'ANCIEN'],
     roleView: 'VUE RÔLE',
     other: 'EN', otherAria: 'Read in English',
-    description: 'Pierre Lacerte, directeur principal du développement logiciel. CV interactif en quatre niveaux de zoom.',
+    description: 'Pierre-Alexandre Lacerte, directeur principal du développement logiciel. CV interactif en quatre niveaux de zoom.',
   },
   en: {
     levels: ['SATELLITE', 'TACTICAL', 'GROUND', 'ROLE'],
@@ -37,7 +37,7 @@ export const UI = {
     newerBtn: ['', 'NEWER'], olderBtn: ['', 'OLDER'],
     roleView: 'ROLE VIEW',
     other: 'FR', otherAria: 'Lire en français',
-    description: 'Pierre Lacerte, Senior Director of Software Development. Interactive résumé in four zoom levels.',
+    description: 'Pierre-Alexandre Lacerte, Senior Director of Software Development. Interactive résumé in four zoom levels.',
   },
 }
 

@@ -6,9 +6,9 @@ import { negotiate, parseAccept, isPage, markdownPath, handle } from '../cloudfl
 // Faux GitHub Pages : quelques pages HTML, leurs versions Markdown et la 404.
 const ORIGIN = {
   '/': ['text/html; charset=utf-8', '<!doctype html><title>Home</title>'],
-  '/index.md': ['text/markdown', '# Pierre Lacerte\n'],
+  '/index.md': ['text/markdown', '# Pierre-Alexandre Lacerte\n'],
   '/about/': ['text/html; charset=utf-8', '<!doctype html><title>About</title>'],
-  '/about/index.md': ['text/markdown', '# About Pierre Lacerte\n'],
+  '/about/index.md': ['text/markdown', '# About Pierre-Alexandre Lacerte\n'],
   '/404.md': ['text/markdown', '# Page not found\n\nThis page does not exist (HTTP 404).\n'],
   '/og.jpg': ['image/jpeg', 'JPEG'],
 }
@@ -61,7 +61,7 @@ test('Accept: text/markdown sur la page d’accueil renvoie du Markdown avec Var
   assert.equal(r.headers.get('Content-Type'), 'text/markdown; charset=utf-8')
   assert.equal(r.headers.get('Vary'), 'Accept')
   assert.equal(r.headers.get('Cache-Control'), 'max-age=600')
-  assert.match(await r.text(), /^# Pierre Lacerte/)
+  assert.match(await r.text(), /^# Pierre-Alexandre Lacerte/)
 })
 
 test('Accept: text/html garde la page HTML, avec Vary complété', async () => {

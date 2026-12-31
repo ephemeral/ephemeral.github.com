@@ -15,7 +15,7 @@ export const ROLES = [
   {
     key: 'profil', short: T('Profile', 'Profil'), date: T('Profile', 'Profil'), title: T('How can I help?', 'Comment puis-je aider ?'),
     org: T('Software development leader · 80s sci-fi fan', 'Leader en développement logiciel · fan de science-fiction des années 80'), icon: 'triangle', style: 'hatch',
-    heading: 'Pierre Lacerte',
+    heading: 'Pierre-Alexandre Lacerte',
     intro: T(
       'Humble software development leader, 80s sci-fi fan with an interest in AI, observability, service architecture, tooling and scalability.',
       'Leader humble en développement logiciel et fan de science-fiction des années 80, passionné d’IA, d’observabilité, d’architecture de services, d’outillage et de mise à l’échelle.',

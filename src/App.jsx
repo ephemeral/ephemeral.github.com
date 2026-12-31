@@ -201,7 +201,7 @@ export function App() {
       <header ref={hudTop} className="hud top">
         <div className="osd">
           <span className="play">PLAY &gt; SP</span>
-          <h1>Pierre Lacerte</h1>
+          <h1 aria-label="Pierre-Alexandre Lacerte"><span>Pierre-Alexandre</span><span>Lacerte</span></h1>
           <span className="alt">{t.view(t.levels[level])} · {t.altitude} {MAX + 1 - level}/{MAX + 1}{level >= 2 ? ' · ' + roles[selected].short.toUpperCase() : ''}</span>
           <p className="links">{CONTACT.map((c) => <a key={c.key} href={c.href} {...(c.key === 'email' ? {} : { target: '_blank', rel: 'noopener' })}>{c.label.toUpperCase()}</a>)}</p>
         </div>

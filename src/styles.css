@@ -17,6 +17,7 @@ button:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
 .osd{display:flex;flex-direction:column;gap:2px}
 .play{font-size:24px;letter-spacing:2px;text-shadow:2px 0 var(--hot),-2px 0 var(--cold)}
 h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,5vw,48px);line-height:1;text-transform:uppercase;text-shadow:2px 0 var(--hot),-2px 0 var(--cold)}
+h1 span{display:block}
 .alt{font-size:20px;color:var(--accent)}
 .links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0;font-size:19px}.links a{color:var(--paper);background:var(--ink);padding:0 4px;text-decoration:none;border-bottom:1px solid var(--line)}.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--accent);border-color:var(--accent)}
 nav{display:flex;flex-wrap:wrap;gap:6px}

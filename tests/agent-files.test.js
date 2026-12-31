@@ -1,7 +1,7 @@
 // Tests des fichiers générés pour les agents : npm test
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { FILES, FULL_NAME, markdown, llmsTxt, aboutMd, contactMd, privacyMd, notFoundMd } from '../scripts/agent-files.js'
+import { FILES, NAME, SHORT_NAME, markdown, llmsTxt, aboutMd, contactMd, privacyMd, notFoundMd } from '../scripts/agent-files.js'
 
 test('chaque page HTML a sa version Markdown', () => {
   for (const name of Object.keys(FILES)) {
@@ -28,7 +28,7 @@ test('la 404 Markdown explique l’erreur et pointe vers llms.txt et le sitemap'
 
 test('llms.txt suit le format llmstxt.org : titre, résumé, sections de liens', () => {
   const txt = llmsTxt()
-  assert.match(txt, /^# Pierre Lacerte\n\n> /)
+  assert.match(txt, /^# Pierre-Alexandre Lacerte\n\n> /)
   assert.match(txt, /\n## When to use this\n/)
   assert.match(txt, /\n## Optional\n/)
   for (const [, url] of txt.matchAll(/\]\((https?:[^)]+)\)/g)) assert.ok(new URL(url))
@@ -41,7 +41,11 @@ test('aucun titre de poste ne contient « engineer » (titre réservé au Québe
   }
 })
 
-test('le nom complet Pierre-Alexandre Lacerte apparaît dans le CV, llms.txt et la page About', () => {
-  assert.equal(FULL_NAME, 'Pierre-Alexandre Lacerte')
-  for (const make of [markdown, llmsTxt, aboutMd, FILES['about/index.html']]) assert.match(make(), /Pierre-Alexandre Lacerte/, make.name)
+test('le nom affiché est Pierre-Alexandre Lacerte, la forme courte reste mentionnée', () => {
+  assert.equal(NAME, 'Pierre-Alexandre Lacerte')
+  assert.equal(SHORT_NAME, 'Pierre Lacerte')
+  for (const make of [markdown, llmsTxt, aboutMd, FILES['about/index.html']]) {
+    assert.match(make(), /^#? ?.*Pierre-Alexandre Lacerte/m, make.name)
+    assert.match(make(), /Also known as Pierre Lacerte|also known as Pierre Lacerte/, make.name)
+  }
 })
