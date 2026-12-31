@@ -202,8 +202,8 @@ export const ROLES = [
       {
         title: 'Vert et Or', date: T('Track and Field', 'Athlétisme'),
         points: T(
-          ['Sprints and relays.', 'Canadian Interuniversity Sport Academic All-Canadian Honour Roll: 2006, 2007, 2008.'],
-          ['Sprints et relais.', 'Tableau d’honneur des Étudiants-athlètes académiques canadiens de Sport interuniversitaire canadien : 2006, 2007, 2008.'],
+          ['Sprints and relays.', 'Canadian Interuniversity Sport Academic All-Canadian Honour Roll: 2004, 2005, 2006, 2007, 2008.'],
+          ['Sprints et relais.', 'Tableau d’honneur des Étudiants-athlètes académiques canadiens de Sport interuniversitaire canadien : 2004, 2005, 2006, 2007, 2008.'],
         ),
       },
     ],
