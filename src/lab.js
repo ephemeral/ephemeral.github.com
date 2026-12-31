@@ -28,9 +28,9 @@ export const LAB = [
     credit: { text: T('Map data © OpenStreetMap contributors', 'Données cartographiques © les contributeurs d’OpenStreetMap'), href: 'https://www.openstreetmap.org/copyright' },
     media: [
       {
-        type: 'image', src: 'lab/pixel-drive/freezing-rain.webp',
-        alt: T('The yellow delivery car, a chicken in a tuque on its roof, on a street covered with patches of ice under freezing rain', 'L’auto de livraison jaune, une poule à tuque sur le toit, dans une rue couverte de plaques de glace sous la pluie verglaçante'),
-        caption: T('Freezing rain on rue Saint-Hubert: the streets ice over and the car starts to slide.', 'Pluie verglaçante sur la rue Saint-Hubert : les rues gèlent et l’auto se met à glisser.'),
+        type: 'image', src: 'lab/pixel-drive/mega-storm.webp',
+        alt: T('The yellow delivery car sliding sideways through a snowstorm, between snowbanks, with blowing snow across the whole street', 'L’auto de livraison jaune qui dérape dans une tempête, entre les bancs de neige, avec de la poudrerie dans toute la rue'),
+        caption: T('Mega storm on rue Beaubien: a 75° drift between the snowbanks.', 'Méga tempête sur la rue Beaubien : un dérapage de 75° entre les bancs de neige.'),
       },
       {
         type: 'image', src: 'lab/pixel-drive/start-menu.webp',
@@ -51,6 +51,11 @@ export const LAB = [
         type: 'image', src: 'lab/pixel-drive/metro.webp',
         alt: T('The delivery car passing the lit entrance of Beaubien metro at night', 'L’auto de livraison devant l’entrée éclairée du métro Beaubien, la nuit'),
         caption: T('Beaubien metro.', 'Le métro Beaubien.'),
+      },
+      {
+        type: 'image', src: 'lab/pixel-drive/freezing-rain.webp',
+        alt: T('The yellow delivery car, a chicken in a tuque on its roof, on a street covered with patches of ice under freezing rain', 'L’auto de livraison jaune, une poule à tuque sur le toit, dans une rue couverte de plaques de glace sous la pluie verglaçante'),
+        caption: T('Freezing rain on rue Saint-Hubert: the streets ice over and the car starts to slide.', 'Pluie verglaçante sur la rue Saint-Hubert : les rues gèlent et l’auto se met à glisser.'),
       },
     ],
   },

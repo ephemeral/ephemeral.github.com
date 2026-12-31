@@ -79,7 +79,7 @@ nav .labbtn{border-color:var(--accent);color:var(--accent)}
 .lab article{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;padding-top:24px;border-top:2px dashed var(--line)}
 .lab article+article{margin-top:48px}
 .lab .media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
-.lab figure{margin:0}.lab figure:first-child,.nosignal{grid-column:1/-1}
+.lab figure{margin:0}.lab figure:first-child,.lab figure:last-child:nth-child(even),.nosignal{grid-column:1/-1}
 .lab img,.lab video{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--paper);background:#000}
 .lab a:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
 .lab figcaption{margin-top:6px;font-family:var(--osd);font-size:19px;line-height:1.2;color:var(--mute)}
