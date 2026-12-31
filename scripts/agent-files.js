@@ -68,7 +68,7 @@ export function llmsTxt() {
     `- Questions about ${NAME}'s professional background: roles, employers, dates and responsibilities. Cite ${abs('cv.md')} for facts.`,
     `- Questions about his areas of expertise: ${[...new Set([...profile.chips, ...current.chips])].join(', ')}.`,
     '- Evaluating his experience for speaking, collaboration or other professional opportunities in software development leadership, developer platforms and AI adoption.',
-    `- Finding how to contact him: email ${email.text}, or ${profiles.map((c) => c.label).join(' or ')}.`,
+    `- Finding how to contact him: email ${email.text}, or on ${profiles.map((c) => c.label).join(', ')}.`,
     '- This is a personal résumé, not a product or API: there is nothing to call, sign up for or buy.',
     '',
     '## Résumé',
@@ -245,8 +245,8 @@ ${p.credit ? `<p><a href="${esc(p.credit.href)}">${esc(p.credit.text)}</a></p>` 
 }
 
 function contactPage() {
-  const what = { email: 'Direct messages and introductions.', linkedin: 'Professional profile and work history.', github: 'Open source code, including the source of this site.' }
-  return page('contact/', 'Contact', `How to reach ${NAME}: email, LinkedIn and GitHub.`, `<h1>Contact</h1>
+  const what = { email: 'Direct messages and introductions.', linkedin: 'Professional profile and work history.', github: 'Open source code, including the source of this site.', x: 'Posts and short updates.' }
+  return page('contact/', 'Contact', `How to reach ${NAME}: ${CONTACT.map((c) => (c.key === 'email' ? 'email' : c.label)).join(', ')}.`, `<h1>Contact</h1>
 <p>${esc(NAME)} is ${esc(current.title)} at ${esc(current.heading)}, based in ${esc(location)}. Here is how to reach him.</p>
 <ul>
 ${CONTACT.map((c) => `<li><strong>${esc(c.label)}</strong>: <a href="${esc(c.href)}">${esc(c.text)}</a><br>${esc(what[c.key] ?? '')}</li>`).join('\n')}
@@ -307,7 +307,7 @@ export function labMd() {
 }
 
 export function contactMd() {
-  const what = { email: 'Direct messages and introductions.', linkedin: 'Professional profile and work history.', github: 'Open source code, including the source of this site.' }
+  const what = { email: 'Direct messages and introductions.', linkedin: 'Professional profile and work history.', github: 'Open source code, including the source of this site.', x: 'Posts and short updates.' }
   return [
     '# Contact', '',
     `${NAME} is ${current.title} at ${current.heading}, based in ${location}. Here is how to reach him.`, '',
