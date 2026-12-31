@@ -7,6 +7,7 @@ export function Icon({ kind, color }) {
   return (
     <svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40">
       {kind === 'square' && <rect x="6" y="6" width="28" height="28" {...p} />}
+      {kind === 'flask' && <path d="M14 5H26M17 5V16L6 34H34L23 16V5M11 26H29" {...p} />}
       {kind === 'triangle' && <path d="M20 5 36 34H4Z" {...p} />}
       {(kind === 'diamond' || kind === 'double') && <path d="M20 4 36 20 20 36 4 20Z" {...p} />}
       {kind === 'double' && <path d="M20 12 28 20 20 28 12 20Z" {...p} />}

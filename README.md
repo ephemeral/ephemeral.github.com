@@ -39,6 +39,7 @@ npm run lint
 | Le contenu du CV, la durée des rôles, l'adresse du site et les liens de contact | `src/content.js` |
 | Les projets du Lab, leurs captures et vidéos (fichiers dans `public/lab/`) | `src/lab.js` |
 | L'affichage du Lab (`/#lab`) | `src/Lab.jsx` |
+| Le bâtiment du Lab dans la ville | `src/LabBuilding.jsx` |
 | Les libellés de l'interface (français et anglais) | `src/i18n.js` |
 | Couleurs, taille des cases | `src/theme.js` |
 | La grille des cases et des cartes de rôle | `src/layout.js` |
