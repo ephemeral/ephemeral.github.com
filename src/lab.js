@@ -2,6 +2,7 @@
 //
 // Pour ajouter une image ou une vidéo : déposer le fichier dans public/lab/<projet>/, puis l'ajouter à `media`, dans l'ordre d'affichage.
 //   { type: 'image', src: 'lab/pixel-drive/storm.webp', alt: T('…', '…'), caption: T('…', '…') }
+//     full (facultatif) : l'image entière, ouverte au clic, quand src est un gros plan.
 //   { type: 'video', src: 'lab/pixel-drive/drift.mp4', poster: 'lab/pixel-drive/drift.jpg', alt: T('…', '…'), caption: T('…', '…') }
 // Vidéos : MP4 H.264, sans son nécessaire (elles jouent en boucle, muettes), idéalement moins de 10 Mo.
 const T = (en, fr) => ({ en, fr })
@@ -36,6 +37,21 @@ export const LAB = [
         type: 'image', src: 'lab/pixel-drive/mega-storm.webp',
         alt: T('The yellow delivery car sliding sideways through a snowstorm, between snowbanks, with blowing snow across the whole street', 'L’auto de livraison jaune qui dérape dans une tempête, entre les bancs de neige, avec de la poudrerie dans toute la rue'),
         caption: T('Mega storm on rue Beaubien: a 75° drift between the snowbanks.', 'Méga tempête sur la rue Beaubien : un dérapage de 75° entre les bancs de neige.'),
+      },
+      {
+        type: 'image', src: 'lab/pixel-drive/snowplow.webp',
+        alt: T('A snowplow with its orange blade pushing snow along rue Beaubien, just ahead of the yellow delivery car', 'Une déneigeuse à la pelle orange qui pousse la neige sur la rue Beaubien, juste devant l’auto de livraison jaune'),
+        caption: T('Snowplow at work on rue Beaubien.', 'La déneigeuse au travail sur la rue Beaubien.'),
+      },
+      {
+        type: 'image', src: 'lab/pixel-drive/boss.webp', full: 'lab/pixel-drive/boss-full.webp',
+        alt: T('Pixel portrait of the boss, with a turquoise tuque and a big moustache, saying “Mets ta tuque, il fait frette !”', 'Portrait en pixels du patron, tuque turquoise et grosse moustache, qui dit « Mets ta tuque, il fait frette ! »'),
+        caption: T('The boss: “Put your tuque on, it’s freezing!”', 'Le patron, toujours de bon conseil.'),
+      },
+      {
+        type: 'image', src: 'lab/pixel-drive/customer.webp', full: 'lab/pixel-drive/customer-full.webp',
+        alt: T('Pixel portrait of a customer, Mme Ginette, with a white bun and glasses, saying “Merci, mon trésor. Couvre-toi bien !”', 'Portrait en pixels d’une cliente, Mme Ginette, chignon blanc et lunettes, qui dit « Merci, mon trésor. Couvre-toi bien ! »'),
+        caption: T('Mme Ginette, a happy customer: “Thank you, sweetheart. Bundle up!”', 'Mme Ginette, une cliente contente.'),
       },
       {
         type: 'image', src: 'lab/pixel-drive/start-menu.webp',

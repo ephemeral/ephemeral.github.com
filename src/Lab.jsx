@@ -5,7 +5,7 @@ function Media({ item, still }) {
     <figure>
       {item.type === 'video'
         ? <video src={item.src} poster={item.poster} aria-label={item.alt} controls muted loop playsInline autoPlay={!still} preload={still ? 'none' : 'metadata'} />
-        : <a href={item.src} target="_blank" rel="noopener"><img src={item.src} alt={item.alt} loading="lazy" /></a>}
+        : <a href={item.full ?? item.src} target="_blank" rel="noopener"><img src={item.src} alt={item.alt} loading="lazy" /></a>}
       {item.caption && <figcaption>{item.caption}</figcaption>}
     </figure>
   )
