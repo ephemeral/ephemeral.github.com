@@ -4,7 +4,7 @@ import { ACCENT, INK, PAPER, MAX } from './theme.js'
 import { ROLES, CONTACT, localize } from './content.js'
 import { LAB } from './lab.js'
 import { UI } from './i18n.js'
-import { layout, subLayout } from './layout.js'
+import { labSpot, layout, subLayout } from './layout.js'
 import { makeTexture, makeRoleTexture } from './textures.js'
 import { Rig } from './Rig.jsx'
 import { Icon, Panel, RoleCards } from './Panels.jsx'
@@ -13,12 +13,14 @@ import { VHS, FX } from './VHS.jsx'
 import { Project } from './Project.jsx'
 import { Sheet } from './Sheet.jsx'
 import { Lab } from './Lab.jsx'
+import { LabBuilding } from './LabBuilding.jsx'
 
 // Site en anglais pour l'instant. La version française est prête dans content.js et i18n.js, à revoir plus tard.
 const LANG = 'en'
 const t = UI[LANG]
 const roles = localize(ROLES, LANG)
 const lab = localize(LAB, LANG)
+const openLab = () => { window.location.hash = 'lab' }
 const atLab = () => window.location.hash === '#lab'
 
 export function App() {
@@ -56,6 +58,7 @@ export function App() {
   const focus = useRef([1, 0])
   const smooth = useRef(0)
   const labels = useRef([])
+  const labLabel = useRef(null)
   const insets = useRef([120, 70])
   const hudTop = useRef(null)
   const hudBot = useRef(null)
@@ -174,6 +177,7 @@ export function App() {
   }, [go, step])
 
   const positions = useMemo(() => layout(portrait), [portrait])
+  const labPos = useMemo(() => labSpot(portrait), [portrait])
   const textures = useMemo(() => roles.map((r) => makeTexture(r)), [fonts])
   const allCards = useMemo(() => ROLES.map((e) => subLayout(e.roles.length)), [])
   const roleTextures = useMemo(() => roles.map((e, i) => e.roles.map((r, j) => makeRoleTexture(r, allCards[i][j], e, j))), [allCards, fonts])
@@ -182,6 +186,7 @@ export function App() {
   // Clic sur un employeur : on vole vers sa case. Clic sur un rôle : vers sa carte.
   const dragged = () => Date.now() - lastDrag.current < 400
   const pick = (i) => { if (!dragged()) api.current?.flyTo(2, i, 0) }
+  const pickLab = () => { if (!dragged()) openLab() }
   const pickSub = (i, j) => { if (dragged()) return; if (level < 2) pick(i); else api.current?.flyTo(3, i, j) }
 
   return (
@@ -193,13 +198,14 @@ export function App() {
         {city
           ? <BlenderTowers city={city} positions={positions} smooth={smooth} level={level} selected={selected} showAll={showAll} onPick={(i) => pick(i)} />
           : <Towers positions={positions} smooth={smooth} level={level} selected={selected} showAll={showAll} onPick={(i) => pick(i)} />}
+        <LabBuilding pos={labPos} smooth={smooth} reduced={reduced} onPick={pickLab} />
         {roles.map((r, i) => (
           <Panel key={r.key} role={r} pos={positions[i]} tex={textures[i]} level={level} smooth={smooth} active={i === selected} showAll={showAll} onPick={() => pick(i)} />
         ))}
         {roles.map((r, i) => (
           <RoleCards key={r.key} pos={positions[i]} cards={allCards[i]} textures={roleTextures[i]} smooth={smooth} active={i === selected} showAll={showAll} sub={sj} onPick={(j) => pickSub(i, j)} />
         ))}
-        <Project positions={positions} refs={labels} smooth={smooth} city={city} />
+        <Project positions={positions} labPos={labPos} labRef={labLabel} refs={labels} smooth={smooth} city={city} />
         <VHS level={fxLevel} glitch={burst} reduced={reduced} ink={ink} />
       </Canvas>
 
@@ -214,6 +220,14 @@ export function App() {
             </span>
           </button>
         ))}
+        <button ref={labLabel} type="button" className="node" aria-haspopup="dialog"
+          style={{ pointerEvents: level === 0 ? 'auto' : 'none' }} tabIndex={level === 0 ? 0 : -1} aria-hidden={level !== 0} onClick={pickLab}>
+          <Icon kind="flask" color={PAPER} />
+          <span className="ntx">
+            <span className="nd">{t.labTag}</span>
+            <span className="nt">{t.lab}</span>
+          </span>
+        </button>
       </div>
 
       <header ref={hudTop} className="hud top">
@@ -229,7 +243,7 @@ export function App() {
           ))}
           <button type="button" className="arrow" aria-label={t.newer} title={t.newerTitle} onClick={() => step(-1)}>←</button>
           <button type="button" className="arrow" aria-label={t.older} title={t.olderTitle} onClick={() => step(1)}>→</button>
-          <button type="button" className="labbtn" aria-haspopup="dialog" onClick={() => { window.location.hash = 'lab' }}>{t.lab.toUpperCase()}</button>
+          <button type="button" className="labbtn" aria-haspopup="dialog" onClick={openLab}>{t.lab.toUpperCase()}</button>
         </nav>
       </header>
 

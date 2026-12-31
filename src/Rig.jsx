@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
 import { PW, PH, MAX, sstep } from './theme.js'
-import { pageSize } from './layout.js'
+import { pageFrame } from './layout.js'
 
 // Caméra libre, façon canevas : une cible au sol (x, z) et une distance d.
 // - goal : là où on veut aller (molette, glisser, boutons) ; cur : là où la caméra est, qui rattrape goal.
@@ -44,8 +44,8 @@ export function Rig({ api, smooth, insets, positions, allCards, focus, portrait,
     return { x: c.position.x + st.dir.x * k, z: c.position.z + st.dir.z * k }
   }
   const clampGoal = () => {
-    const [pw, ph] = pageSize(portrait)
-    const lx = pw / 2 + 1, lz = ph / 2 + 1
+    const f = pageFrame(portrait)
+    const lx = f.w / 2 + 1, lz = f.h / 2 + f.cz + 1
     const g = st.goal
     g.d = Math.max(st.dMin, Math.min(st.refs[0], g.d))
     g.x = Math.max(-lx, Math.min(lx, g.x)); g.z = Math.max(-lz, Math.min(lz, g.z))
@@ -81,12 +81,12 @@ export function Rig({ api, smooth, insets, positions, allCards, focus, portrait,
     flyTo(n, i = Math.max(0, st.fi), j = Math.max(0, st.fj)) {
       const sz = sizeRef.current, aspect = sz.width / sz.height, t = Math.tan((camera.fov * Math.PI) / 360)
       const [top, bot] = insets.current, usable = Math.max(0.4, (sz.height - top - bot) / sz.height)
-      const R = st.refs, off = st.off
+      const R = st.refs, off = st.off, { cz } = pageFrame(portrait)
       const lvl = Math.max(0, Math.min(MAX, n))
       // Une vue cadrée désigne ce qu'on regarde, jusqu'au prochain geste libre.
       st.lock = lvl >= 2 ? [i, lvl === MAX ? Math.min(j, allCards[i].length - 1) : -1] : null
-      if (lvl === 0) st.goal = { x: 0, z: off(R[0]) - 0.6, d: R[0] }
-      else if (lvl === 1) st.goal = { x: 0, z: off(R[1]), d: R[1] }
+      if (lvl === 0) st.goal = { x: 0, z: cz + off(R[0]) - 0.6, d: R[0] }
+      else if (lvl === 1) st.goal = { x: 0, z: cz + off(R[1]), d: R[1] }
       else {
         const [x, z] = positions[i]
         if (lvl === 2) st.goal = { x, z: z + off(R[2]), d: R[2] }
@@ -101,7 +101,7 @@ export function Rig({ api, smooth, insets, positions, allCards, focus, portrait,
   useFrame((_, dt) => {
     const aspect = size.width / size.height
     const t = Math.tan((camera.fov * Math.PI) / 360)
-    const [pageW, pageH] = pageSize(portrait)
+    const { w: pageW, h: pageH } = pageFrame(portrait)
     const [top, bot] = insets.current
     const usable = Math.max(0.4, (size.height - top - bot) / size.height)
     const frame = (w, h, m) => Math.max(h / 2 / t / usable, w / 2 / (t * aspect)) * m

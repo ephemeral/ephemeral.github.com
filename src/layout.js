@@ -14,6 +14,19 @@ export function pageSize(portrait) {
   return [cols * PW + (cols - 1) * GAP, rows * (PH + ROW_GAP)]
 }
 
+// Le bâtiment du Lab est un peu à l'écart : à droite de la ville sur un écran large, devant sur un téléphone.
+const LAB_ROOM = { side: 3.6, front: 2.2 }
+export function labSpot(portrait) {
+  const [w, h] = pageSize(portrait)
+  return portrait ? [0, h / 2 + 1.1] : [w / 2 + 2, h / 2 - PH / 2]
+}
+
+// Ce que la caméra doit cadrer : la page et le Lab. cz = le centre du cadre en profondeur.
+export function pageFrame(portrait) {
+  const [w, h] = pageSize(portrait)
+  return portrait ? { w, h: h + LAB_ROOM.front, cz: LAB_ROOM.front / 2 } : { w: w + 2 * LAB_ROOM.side, h, cz: 0 }
+}
+
 // Les tours d'un employeur forment une rangée derrière sa case, une par rôle, de gauche à droite.
 export function towerSlot(pos, n, j, depth) {
   return [pos[0] + (j - (n - 1) / 2) * (PW / n), pos[1] - PH / 2 - 0.2 - depth / 2]
