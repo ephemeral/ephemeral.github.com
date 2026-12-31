@@ -1,7 +1,9 @@
 // Tests des fichiers générés pour les agents : npm test
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { FILES, NAME, SHORT_NAME, markdown, llmsTxt, aboutMd, contactMd, privacyMd, notFoundMd } from '../scripts/agent-files.js'
+import { existsSync } from 'node:fs'
+import { LAB } from '../src/lab.js'
+import { FILES, NAME, SHORT_NAME, markdown, llmsTxt, aboutMd, labMd, contactMd, privacyMd, notFoundMd } from '../scripts/agent-files.js'
 
 test('chaque page HTML a sa version Markdown', () => {
   for (const name of Object.keys(FILES)) {
@@ -12,7 +14,7 @@ test('chaque page HTML a sa version Markdown', () => {
 })
 
 test('les versions Markdown sont non vides et commencent par un titre', () => {
-  for (const make of [markdown, aboutMd, contactMd, privacyMd, notFoundMd]) {
+  for (const make of [markdown, aboutMd, labMd, contactMd, privacyMd, notFoundMd]) {
     const md = make()
     assert.ok(md.length > 100, make.name)
     assert.match(md, /^# /, make.name)
@@ -47,5 +49,15 @@ test('le nom affiché est Pierre-Alexandre Lacerte, la forme courte reste mentio
   for (const make of [markdown, llmsTxt, aboutMd, FILES['about/index.html']]) {
     assert.match(make(), /^#? ?.*Pierre-Alexandre Lacerte/m, make.name)
     assert.match(make(), /Also known as Pierre Lacerte|also known as Pierre Lacerte/, make.name)
+  }
+})
+
+test('chaque image ou vidéo du Lab existe dans public/ et a un texte de remplacement', () => {
+  for (const p of LAB) {
+    for (const m of p.media) {
+      assert.ok(['image', 'video'].includes(m.type), m.src)
+      for (const f of [m.src, m.poster].filter(Boolean)) assert.ok(existsSync(new URL('../public/' + f, import.meta.url)), f)
+      assert.ok(m.alt, m.src)
+    }
   }
 })

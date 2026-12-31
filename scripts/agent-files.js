@@ -2,6 +2,7 @@
 // Le site dessine tout en WebGL : sans ceci, un agent qui lit le HTML brut ne voit que « LOADING… ».
 // Tout est généré au build à partir de src/content.js, donc reste synchronisé avec le site.
 import { ROLES, CONTACT, SITE_URL, localize } from '../src/content.js'
+import { LAB } from '../src/lab.js'
 
 const LANG = 'en'
 export const NAME = 'Pierre-Alexandre Lacerte'
@@ -13,6 +14,7 @@ const email = CONTACT.find((c) => c.key === 'email')
 const profiles = CONTACT.filter((c) => c.key !== 'email')
 
 const cv = localize(ROLES, LANG)
+const lab = localize(LAB, LANG)
 const profile = cv.find((e) => e.key === 'profil')
 const school = cv.find((e) => e.key === 'formation')
 const jobs = cv.filter((e) => e !== profile && e !== school)
@@ -45,6 +47,7 @@ export function markdown() {
     if (r.points.length) out.push(...r.points.map((p) => `- ${p}`), '')
   }
   if (community.length) out.push('## Community', '', ...community.map((r) => `- ${r.date}: ${r.text ?? r.title}`), '')
+  out.push('## Lab (side projects)', '', ...lab.map((p) => `- [${p.title}](${abs('lab/')}): ${p.tagline} ${p.kind}. Built with ${p.chips.join(', ')}.`), '')
   out.push(`Interactive version: ${URL}`, '')
   return out.join('\n')
 }
@@ -72,6 +75,7 @@ export function llmsTxt() {
     '',
     `- [Full résumé (Markdown)](${abs('cv.md')}): every role, date, responsibility and focus area`,
     `- [About](${abs('about/')}): career summary`,
+    `- [Lab](${abs('lab/')}): side projects (${lab.map((p) => p.title).join(', ')})`,
     '',
     '## Contact',
     '',
@@ -102,7 +106,9 @@ ${jobs.map(block).join('\n')}
 <h2>Education</h2>
 ${block(school)}
 ${community.length ? `<h2>Community</h2><ul>${community.map((r) => `<li>${esc(r.date)}: ${esc(r.text ?? r.title)}</li>`).join('')}</ul>` : ''}
-<p class="d"><a href="cv.md">Résumé in Markdown</a> · <a href="about/">About</a> · <a href="contact/">Contact</a> · <a href="privacy/">Privacy</a></p>
+<h2>Lab</h2>
+<ul>${lab.map((p) => `<li><a href="lab/">${esc(p.title)}</a>: ${esc(p.tagline)} ${esc(p.text)}</li>`).join('')}</ul>
+<p class="d"><a href="cv.md">Résumé in Markdown</a> · <a href="about/">About</a> · <a href="lab/">Lab</a> · <a href="contact/">Contact</a> · <a href="privacy/">Privacy</a></p>
 </main>`
 }
 
@@ -176,11 +182,11 @@ const PAGE_STYLE = `<style>
 main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 h1,h2{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.1}
 h1{font-size:44px;margin:0 0 16px}h2{font-size:26px;color:#f2d21b;margin:40px 0 8px}
-a{color:#f2d21b}nav{font-family:ui-monospace,Menlo,monospace;font-size:15px;margin-bottom:40px}nav a{margin-right:16px}
+a{color:#f2d21b}figure{margin:24px 0}img,video{display:block;width:100%;height:auto}figcaption{font-size:15px;color:#a3a39b}nav{font-family:ui-monospace,Menlo,monospace;font-size:15px;margin-bottom:40px}nav a{margin-right:16px}
 .d{font-family:ui-monospace,Menlo,monospace;font-size:15px;color:#f2d21b}
 </style>`
 
-const NAV = `<nav><a href="${URL}">← Interactive résumé</a><a href="${abs('about/')}">About</a><a href="${abs('contact/')}">Contact</a><a href="${abs('privacy/')}">Privacy</a></nav>`
+const NAV = `<nav><a href="${URL}">← Interactive résumé</a><a href="${abs('about/')}">About</a><a href="${abs('lab/')}">Lab</a><a href="${abs('contact/')}">Contact</a><a href="${abs('privacy/')}">Privacy</a></nav>`
 
 function page(path, title, description, body) {
   return `<!doctype html>
@@ -223,6 +229,21 @@ ${community.length ? `<h2>Community</h2>\n<p>${community.map((r) => `${esc(r.tex
 <p>Full details: <a href="${abs('cv.md')}">résumé in Markdown</a> or the <a href="${URL}">interactive résumé</a>. To get in touch, see the <a href="${abs('contact/')}">contact page</a>.</p>`)
 }
 
+// Le Lab en page simple : mêmes projets et mêmes médias que dans la version interactive (/#lab).
+function labPage() {
+  const figure = (m) => `<figure>${m.type === 'video'
+    ? `<video src="${esc(abs(m.src))}"${m.poster ? ` poster="${esc(abs(m.poster))}"` : ''} aria-label="${esc(m.alt)}" controls muted loop playsinline preload="none"></video>`
+    : `<img src="${esc(abs(m.src))}" alt="${esc(m.alt)}" loading="lazy">`}${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}</figure>`
+  return page('lab/', 'Lab', `Side projects by ${NAME}: ${lab.map((p) => p.title).join(', ')}.`, `<h1>Lab</h1>
+<p>Side projects by ${esc(NAME)}. Also in the <a href="${URL}#lab">interactive version</a>.</p>
+${lab.map((p) => `<h2>${esc(p.title)}</h2>
+<p class="d">${esc(p.kind)} · ${esc(p.chips.join(' · '))}</p>
+<p><strong>${esc(p.tagline)}</strong> ${esc(p.text)}</p>
+<ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+${p.media.map(figure).join('\n')}
+${p.credit ? `<p><a href="${esc(p.credit.href)}">${esc(p.credit.text)}</a></p>` : ''}`).join('\n')}`)
+}
+
 function contactPage() {
   const what = { email: 'Direct messages and introductions.', linkedin: 'Professional profile and work history.', github: 'Open source code, including the source of this site.' }
   return page('contact/', 'Contact', `How to reach ${NAME}: email, LinkedIn and GitHub.`, `<h1>Contact</h1>
@@ -256,7 +277,7 @@ function notFoundPage() {
 // ---- Versions Markdown des pages, servies aux agents qui demandent Accept: text/markdown ----
 // GitHub Pages ne sait pas négocier : c'est le Worker Cloudflare (cloudflare/worker.js) qui choisit
 // entre /chemin/ (HTML) et /chemin/index.md (Markdown). Sans ce Worker, ces fichiers restent simplement publics.
-const mdLinks = () => `Interactive résumé: ${URL} · About: ${abs('about/')} · Contact: ${abs('contact/')} · Privacy: ${abs('privacy/')}`
+const mdLinks = () => `Interactive résumé: ${URL} · About: ${abs('about/')} · Lab: ${abs('lab/')} · Contact: ${abs('contact/')} · Privacy: ${abs('privacy/')}`
 
 export function aboutMd() {
   return [
@@ -269,6 +290,19 @@ export function aboutMd() {
     `${school.intro} ${school.roles.map((r) => `${r.title} (${r.date}): ${r.points.join(' ')}`).join(' ')}`, '',
     ...(community.length ? ['## Community', '', community.map((r) => `${r.text ?? r.title} (${r.date})`).join(' '), ''] : []),
     `Full résumé: ${abs('cv.md')}`, '', mdLinks(), '',
+  ].join('\n')
+}
+
+export function labMd() {
+  return [
+    '# Lab', '', `Side projects by ${NAME}.`, '',
+    ...lab.flatMap((p) => [
+      `## ${p.title}`, '', `${p.kind}. Built with ${p.chips.join(', ')}.`, '', `${p.tagline} ${p.text}`, '',
+      ...p.points.map((x) => `- ${x}`), '',
+      ...(p.media.length ? [...p.media.map((m) => `- ${m.type === 'video' ? 'Video' : 'Screenshot'}: [${m.alt}](${abs(m.src)})`), ''] : []),
+      ...(p.credit ? [`[${p.credit.text}](${p.credit.href})`, ''] : []),
+    ]),
+    mdLinks(), '',
   ].join('\n')
 }
 
@@ -312,6 +346,7 @@ const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${URL}</loc></url>
   <url><loc>${abs('about/')}</loc></url>
+  <url><loc>${abs('lab/')}</loc></url>
   <url><loc>${abs('contact/')}</loc></url>
   <url><loc>${abs('privacy/')}</loc></url>
   <url><loc>${abs('cv.md')}</loc></url>
@@ -327,9 +362,9 @@ Sitemap: ${abs('sitemap.xml')}
 
 export const FILES = {
   'cv.md': markdown, 'llms.txt': llmsTxt, 'robots.txt': () => ROBOTS, 'sitemap.xml': () => SITEMAP,
-  'about/index.html': aboutPage, 'contact/index.html': contactPage, 'privacy/index.html': privacyPage, '404.html': notFoundPage,
+  'about/index.html': aboutPage, 'lab/index.html': labPage, 'contact/index.html': contactPage, 'privacy/index.html': privacyPage, '404.html': notFoundPage,
   // Versions Markdown, une par page HTML (la page d'accueil reprend cv.md).
-  'index.md': markdown, 'about/index.md': aboutMd, 'contact/index.md': contactMd, 'privacy/index.md': privacyMd, '404.md': notFoundMd,
+  'index.md': markdown, 'about/index.md': aboutMd, 'lab/index.md': labMd, 'contact/index.md': contactMd, 'privacy/index.md': privacyMd, '404.md': notFoundMd,
 }
 
 // Plugin Vite : complète index.html et publie cv.md, llms.txt, robots.txt, sitemap.xml, les pages et la 404.
