@@ -56,7 +56,7 @@ test('chaque image ou vidéo du Lab existe dans public/ et a un texte de remplac
   for (const p of LAB) {
     for (const m of p.media) {
       assert.ok(['image', 'video'].includes(m.type), m.src)
-      for (const f of [m.src, m.poster].filter(Boolean)) assert.ok(existsSync(new URL('../public/' + f, import.meta.url)), f)
+      for (const f of [m.src, m.poster, m.full].filter(Boolean)) assert.ok(existsSync(new URL('../public/' + f, import.meta.url)), f)
       assert.ok(m.alt, m.src)
     }
   }
