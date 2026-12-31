@@ -28,6 +28,11 @@ export const LAB = [
     credit: { text: T('Map data © OpenStreetMap contributors', 'Données cartographiques © les contributeurs d’OpenStreetMap'), href: 'https://www.openstreetmap.org/copyright' },
     media: [
       {
+        type: 'video', src: 'lab/pixel-drive/gameplay.mp4', poster: 'lab/pixel-drive/gameplay-poster.webp',
+        alt: T('Gameplay: the yellow delivery car drives through night traffic, drifts around a corner, then slides between snowbanks in a snowstorm', 'Séquence de jeu : l’auto de livraison jaune roule dans le trafic la nuit, dérape à un coin de rue, puis glisse entre les bancs de neige dans une tempête'),
+        caption: T('Light snow, a drift, then the mega storm.', 'Neige légère, un dérapage, puis la méga tempête.'),
+      },
+      {
         type: 'image', src: 'lab/pixel-drive/mega-storm.webp',
         alt: T('The yellow delivery car sliding sideways through a snowstorm, between snowbanks, with blowing snow across the whole street', 'L’auto de livraison jaune qui dérape dans une tempête, entre les bancs de neige, avec de la poudrerie dans toute la rue'),
         caption: T('Mega storm on rue Beaubien: a 75° drift between the snowbanks.', 'Méga tempête sur la rue Beaubien : un dérapage de 75° entre les bancs de neige.'),
