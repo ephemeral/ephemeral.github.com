@@ -9,6 +9,53 @@ const T = (en, fr) => ({ en, fr })
 
 export const LAB = [
   {
+    key: 'deltaport', title: 'Deltaport', kind: T('Infrastructure telemetry · prototype', 'Télémétrie d’infrastructure · prototype'),
+    tagline: T('See what a config change could do to your cluster, right in the pull request.', 'Voir ce qu’un changement de config pourrait faire au cluster, directement dans la pull request.'),
+    text: T(
+      'An experiment in using the latest AI models, like Claude Opus 5.6, to visualize infrastructure telemetry. A Kubernetes cluster becomes a space station: each docked ship is a node, each cargo module is a pod, and red is capacity you pay for that no pod requested.',
+      'Une expérience : utiliser les derniers modèles d’IA, comme Claude Opus 5.6, pour visualiser la télémétrie d’infrastructure. Un cluster Kubernetes devient une station spatiale : chaque vaisseau amarré est un node, chaque module de cargo est un pod, et le rouge est la capacité payée qu’aucun pod n’a demandée.',
+    ),
+    points: T([
+      'The delta in the PR: the same traffic spike is replayed before and after the change, and the example PR shows both side by side.',
+      'In that example, one line of a PodDisruptionBudget takes the cluster from $1.02 to $0.51 per hour once the spike is over (median of 3 runs each).',
+      'The trade-off shows too: more pods restart elsewhere, and payment briefly drops to 3 ready pods out of 4 in 2 of the 3 runs.',
+      'It is a simulation: Karpenter and the Kubernetes scheduler are real, but the nodes, pods and traffic are simulated, with sample prices.',
+    ], [
+      'Le delta dans la PR : le même pic de trafic est rejoué avant et après le changement, et la PR d’exemple montre les deux côte à côte.',
+      'Dans cet exemple, une ligne d’un PodDisruptionBudget fait passer le cluster de 1,02 $ à 0,51 $ l’heure une fois le pic passé (médiane de 3 exécutions par réglage).',
+      'Le compromis est visible aussi : plus de pods redémarrent ailleurs, et payment descend brièvement à 3 pods prêts sur 4 dans 2 des 3 exécutions.',
+      'C’est une simulation : Karpenter et le planificateur Kubernetes sont réels, mais les nodes, les pods et le trafic sont simulés, avec des prix d’exemple.',
+    ]),
+    chips: ['Unreal Engine 5', 'C++', 'Kubernetes', 'Karpenter', 'Claude Opus 5.6'],
+    media: [
+      {
+        type: 'video', src: 'lab/deltaport/pr-delta.mp4', poster: 'lab/deltaport/pr-delta-poster.webp',
+        alt: T('Simulation, before and after side by side: the same traffic spike with the payment PodDisruptionBudget at maxUnavailable 0, then 1. After the spike, the cluster costs $1.02 per hour before the change and $0.51 after', 'Simulation, avant et après côte à côte : le même pic de trafic avec le PodDisruptionBudget de payment à maxUnavailable 0, puis 1. Après le pic, le cluster coûte 1,02 $ l’heure avant le changement et 0,51 $ après'),
+        caption: T('The PR delta, simulated: same traffic spike, one line changed.', 'Le delta de la PR, simulé : même pic de trafic, une seule ligne changée.'),
+      },
+      {
+        type: 'image', src: 'lab/deltaport/advisor.webp',
+        alt: T('Three half-empty ships with padlocks, and an Advisor panel explaining that a PDB keeps nodes alive and that $0.59 of the $1.02 per hour is empty', 'Trois vaisseaux à moitié vides avec des cadenas, et un panneau Advisor qui explique qu’un PDB garde des nodes en vie et que 0,59 $ sur 1,02 $ l’heure est vide'),
+        caption: T('The problem: padlocked nodes, kept alive by a PDB.', 'Le problème : des nodes verrouillés, gardés en vie par un PDB.'),
+      },
+      {
+        type: 'image', src: 'lab/deltaport/pending-pods.webp',
+        alt: T('32 pending pods waiting on the dock while three amber hologram ships show nodes that are starting', '32 pods en attente sur le quai pendant que trois vaisseaux en hologramme ambre montrent les nodes qui démarrent'),
+        caption: T('Traffic spike: 32 pods on the dock, three nodes on the way.', 'Pic de trafic : 32 pods sur le quai, trois nodes en route.'),
+      },
+      {
+        type: 'image', src: 'lab/deltaport/languages.webp',
+        alt: T('Nine full ships with pods coloured by programming language, and a table of hourly cost for Java, Node.js, Python and Go', 'Neuf vaisseaux pleins, avec les pods colorés par langage de programmation et un tableau du coût horaire de Java, Node.js, Python et Go'),
+        caption: T('Cost by language (demo data).', 'Le coût par langage (données de démo).'),
+      },
+      {
+        type: 'image', src: 'lab/deltaport/pods.webp',
+        alt: T('Close-up of one ship: each cargo module is labelled with its service, language, CPU and memory', 'Gros plan d’un vaisseau : chaque module de cargo porte son service, son langage, son CPU et sa mémoire'),
+        caption: T('Zoom in on a node to see its pods.', 'Zoom sur un node pour voir ses pods.'),
+      },
+    ],
+  },
+  {
     key: 'pixel-drive', title: 'PixelDrive', kind: T('Video game · in development', 'Jeu vidéo · en développement'),
     tagline: T('Deliver chicken around Beaubien metro, in the snow.', 'Livrer du poulet autour du métro Beaubien, dans la neige.'),
     text: T(
