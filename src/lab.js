@@ -7,6 +7,7 @@
 // Vidéos : MP4 H.264, sans son nécessaire (elles jouent en boucle, muettes), idéalement moins de 10 Mo.
 const T = (en, fr) => ({ en, fr })
 
+// Affichés en ordre alphabétique, peu importe l'ordre ici.
 export const LAB = [
   {
     key: 'spacedock', title: 'Spacedock', kind: T('Infrastructure telemetry · prototype', 'Télémétrie d’infrastructure · prototype'),
@@ -127,4 +128,4 @@ export const LAB = [
       },
     ],
   },
-]
+].sort((a, b) => a.title.localeCompare(b.title))
