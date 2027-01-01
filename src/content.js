@@ -40,8 +40,8 @@ export const ROLES = [
       {
         title: T('Senior Director of Software Development', 'Directeur principal, développement logiciel'), date: T('Feb 2026 → present', 'févr. 2026 → aujourd’hui'),
         text: T(
-          'Same Platform organization (25 developers), with a mandate expanded from platform services to AI adoption across Upgrade. Mentor software development managers and tech leads. Own the unified platform roadmap with internal stakeholders.',
-          'Même organisation Plateforme (25 développeurs), avec un mandat élargi des services de plateforme à l’adoption de l’IA dans tout Upgrade. Mentorat des gestionnaires en développement logiciel et des leads techniques. Responsable de la feuille de route unifiée de la plateforme avec les parties prenantes internes.',
+          'Same Platform organization, with a mandate expanded from platform services to AI adoption across Upgrade. Mentor software development managers and tech leads. Own the unified platform roadmap with internal stakeholders.',
+          'Même organisation Plateforme, avec un mandat élargi des services de plateforme à l’adoption de l’IA dans tout Upgrade. Mentorat des gestionnaires en développement logiciel et des leads techniques. Responsable de la feuille de route unifiée de la plateforme avec les parties prenantes internes.',
         ),
         points: T([
           'Accelerate loan approval using agentic workflows and our OCR foundation.',
@@ -57,7 +57,7 @@ export const ROLES = [
       },
       {
         title: T('Director of Software Development', 'Directeur, développement logiciel'), date: T('Feb 2022 → Feb 2026', 'févr. 2022 → févr. 2026'),
-        text: T('Led multiple squads (25 developers) on platform initiatives.', 'Direction de plusieurs escouades (25 développeurs) sur les initiatives de plateforme.'),
+        text: T('Led multiple squads on platform initiatives.', 'Direction de plusieurs escouades sur les initiatives de plateforme.'),
         points: T([
           'Machine learning and AI: training and serving infrastructure, generative AI foundation.',
           'Dev productivity infrastructure and tooling.',
@@ -115,8 +115,8 @@ export const ROLES = [
       {
         title: T('Director of Software Development, Production', 'Directeur, développement logiciel — Production'), date: T('Sep 2018 → Feb 2019', 'sept. 2018 → févr. 2019'),
         text: T(
-          'Led a group of 50 developers, the unification of 5 teams: Platform, Developer Productivity, QA Acceleration, TechOps, Data Analytics.',
-          'Direction d’un groupe de 50 développeurs, né de l’unification de 5 équipes : Plateforme, Productivité des développeurs, Accélération QA, TechOps, Analytique de données.',
+          'Led the group formed by unifying 5 teams: Platform, Developer Productivity, QA Acceleration, TechOps, Data Analytics.',
+          'Direction d’un groupe né de l’unification de 5 équipes : Plateforme, Productivité des développeurs, Accélération QA, TechOps, Analytique de données.',
         ),
         points: T([
           'Missions: complete the continuous deployment pipeline, unify the runtime infrastructure, create more self-service tools.',
