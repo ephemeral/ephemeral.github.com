@@ -236,7 +236,8 @@ function labPage() {
     : `<img src="${esc(abs(m.src))}" alt="${esc(m.alt)}" loading="lazy">`}${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}</figure>`
   return page('lab/', 'Lab', `Side projects by ${NAME}: ${lab.map((p) => p.title).join(', ')}.`, `<h1>Lab</h1>
 <p>Side projects by ${esc(NAME)}. Also in the <a href="${URL}#lab">interactive version</a>.</p>
-${lab.map((p) => `<h2>${esc(p.title)}</h2>
+<ul>${lab.map((p) => `<li><a href="#${p.key}">${esc(p.title)}</a>: ${esc(p.kind)}</li>`).join('')}</ul>
+${lab.map((p) => `<h2 id="${p.key}">${esc(p.title)}</h2>
 <p class="d">${esc(p.kind)} · ${esc(p.chips.join(' · '))}</p>
 <p><strong>${esc(p.tagline)}</strong> ${esc(p.text)}</p>
 <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>

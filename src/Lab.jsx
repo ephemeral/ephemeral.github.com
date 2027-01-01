@@ -16,6 +16,12 @@ export function Lab({ t, projects, reduced, onClose }) {
   const ref = useRef(null)
   // Layout : close() doit passer avant le retrait du DOM, sinon le focus ne revient pas au bouton LAB.
   useLayoutEffect(() => { const d = ref.current; d.showModal(); return () => d.close() }, [])
+  // Pas de vrai lien #… : l'adresse doit rester #lab, sinon le Lab se ferme.
+  const goTo = (key) => {
+    const title = document.getElementById('lab-' + key)
+    title.closest('article').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+    title.focus({ preventScroll: true })
+  }
   return (
     <dialog ref={ref} className="lab" aria-labelledby="lab-title" onCancel={(e) => { e.preventDefault(); onClose() }}>
       <header>
@@ -25,6 +31,9 @@ export function Lab({ t, projects, reduced, onClose }) {
         </div>
         <button type="button" onClick={onClose}>{t.labClose} ×</button>
       </header>
+      <nav className="toc" aria-label={t.labToc}>
+        <ol>{projects.map((p) => <li key={p.key}><button type="button" onClick={() => goTo(p.key)}><b>{p.title}</b><span>{p.kind}</span></button></li>)}</ol>
+      </nav>
       {projects.map((p) => (
         <article key={p.key}>
           <div className="media">
@@ -34,7 +43,7 @@ export function Lab({ t, projects, reduced, onClose }) {
           </div>
           <div className="about">
             <p className="eyebrow">{p.kind}</p>
-            <h3>{p.title}</h3>
+            <h3 id={'lab-' + p.key} tabIndex={-1}>{p.title}</h3>
             <p className="tagline">{p.tagline}</p>
             <p className="txt">{p.text}</p>
             <ul className="list">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
